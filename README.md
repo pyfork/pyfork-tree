@@ -1,1 +1,137 @@
-# pyfork-tree
+# Pyfork Tree
+
+The pyfork tree is a reference. A project may differ from it, except in the paths that guards read.
+
+## Rules
+
+- `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
+- Every other README is named `README-{description-in-lowercase}.md`.
+- A folder in `docs/` is created together with its `README-<folder>.md`: one line saying what goes there. Private folders are not in git, so a fresh clone does not have them until they are created there.
+- `docs/` is writing for people. Nothing a script or CI reads lives there.
+- `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name.
+- Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
+- `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
+- `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo may re-include it. A public repo never does.
+- `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
+- Handoffs go in `docs/owner/handoffs/` only. `README-handoffs.md` there carries one "Latest:" line.
+
+## Tree
+
+```
+.github/
+  guard-data/
+    risk-map.txt        risky paths; the owner merges PRs that touch them
+  pull_request_template.md   the PR body: Why, Verified, Risk, signature
+config/                 settings that change per machine or environment
+docs/
+  adr/                  public
+  architecture/         public
+  mocks/
+  owner/
+    handoffs/
+    stories/
+    stories-accepted/
+  plans/
+  product/
+  runbooks/
+  security/
+  spikes/
+  uploads/
+scripts/                small helper commands (setup, seed data, deploy)
+.env.example            the settings the app needs, with no real values
+.gitignore              files git must never save (secrets, build output)
+CHANGELOG.md
+CLAUDE.md
+README.md               what this is, how to run it
+SECURITY.md             public: how to report, what is protected, each feature with what it stops and its test
+```
+
+## .gitignore
+
+```
+docs/*
+!docs/adr/
+!docs/architecture/
+```
+
+## risk-map.txt, first version
+
+```
+# <DATA|ACCESS|SHARED> <path glob>, one per line.
+SHARED  .github/**
+```
+
+## The one-liner in each README, and how the next file is named
+
+| Folder | `README-<folder>.md` says | Next file |
+|---|---|---|
+| `adr` | One decision per file, numbered. | `0001-stack-and-shape.md` |
+| `architecture` | Numbered chapters on how it is built. | `01-context-and-goals.md` |
+| `mocks` | Clickable mock-ups. | `index.html` |
+| `owner` | Files the owner writes or signs off. | none |
+| `owner/handoffs` | Session handoffs, newest linked on the "Latest:" line. | `README-HANDOFF-<TOPIC>-001-<slug>.md` |
+| `owner/stories` | Stories awaiting the owner's OK. | `<n>-<slug>.md` |
+| `owner/stories-accepted` | Stories the owner accepted. | moved in from `stories` |
+| `plans` | Build plans. | `README-build-plan.md` |
+| `product` | The product brief, the source of truth. | `product-brief.md` |
+| `runbooks` | How to deploy and operate. | `README-runbook-deploy.md` |
+| `security` | Threat notes and the security ledger. | `README-security-ledger.md` |
+| `spikes` | One subfolder per experiment. | `<spike-slug>/` |
+| `uploads` | Files the owner drops in. | none |
+
+## Pull requests
+
+- Branch: `type/short-description`, for example `feat/health-screen`.
+- Title: `type: summary (#issue)`, for example `fix: Stop keeps the partial reply (#40)`.
+- Types are the Conventional Commits ones: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
+- The body follows `.github/pull_request_template.md`: Why, Verified, Risk, then the signature line.
+- About 700 lines or fewer. Never push to `main`. Where the plan allows it, protect `main` in the repo settings so the rule is enforced.
+
+## Stack layouts
+
+Each adds these rows to the tree above.
+
+### Go
+
+```
+go.mod           the build file; module root, no src/ folder
+cmd/<app>/       main packages, one folder per binary
+internal/        the real code that ships; other modules cannot import it
+migrations/      SQL migrations, plus one small Go file that embeds them
+web/             the frontend app, with its own package.json (when there is one)
+tests/           end-to-end and load tests only; unit tests sit next to the code as *_test.go
+```
+
+Why no `src/`: it is left over from the GOPATH days; Go modules put `go.mod`, `cmd/` and `internal/` at the root.
+
+### Java (Maven)
+
+```
+pom.xml              the build file
+src/main/java/       the real code that ships
+src/main/resources/  files the code loads (config defaults, SQL migrations)
+src/test/java/       code that checks the code
+src/test/resources/  test fixtures
+```
+
+### Python (the `src` layout)
+
+```
+pyproject.toml   the build file: metadata, dependencies, tool settings
+src/<package>/   the real code that ships (one importable package)
+tests/           code that checks the code (pytest)
+```
+
+Why `src/<package>/`: tests run against the installed package, so a file missing from the package shows up in tests. `.gitignore` also lists `.venv/`.
+
+### Node (TypeScript)
+
+```
+package.json        the build file: scripts, dependencies
+package-lock.json   the pinned dependency tree (commit it)
+tsconfig.json       TypeScript settings
+src/                the real code that ships
+tests/              code that checks the code (or *.test.ts next to the code)
+```
+
+`.gitignore` also lists `node_modules/` and `dist/`.
