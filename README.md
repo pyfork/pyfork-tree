@@ -2,6 +2,8 @@
 
 The pyfork tree is a reference. A project may differ from it, except in the paths that guards read.
 
+This repo holds conventions: where files go and how changes are named. How work is reviewed and gated lives elsewhere.
+
 ## Rules
 
 - `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
