@@ -16,10 +16,16 @@ This repo holds conventions: where files go and how changes are named. How work 
 - `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo may re-include it. A public repo never does.
 - `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
 - Handoffs go in `docs/owner/handoffs/` only. `README-handoffs.md` there carries one "Latest:" line.
+- `.claude/` is the home of a project's agent rules and the hooks that check them. Git ignores it except what every clone needs: each rule file (`README-<rule>.md`), `hooks/` (each hook beside its test) and `settings.json` (which runs the hooks). Personal settings and worktrees stay out of git. `CLAUDE.md` keeps one line per rule file, naming and importing it.
+- A hook that guards the device and not one project (for example the agent's commit identity) lives in `~/.claude/`, installed once per device. It is never in a repository.
 
 ## Tree
 
 ```
+.claude/
+  README-<rule>.md      an agent rule a hook checks, for example README-model-gate.md
+  hooks/                each hook with its test
+  settings.json         runs the hooks; personal settings stay in settings.local.json, not in git
 .github/
   guard-data/
     risk-map.txt        risky paths; the owner merges PRs that touch them
@@ -54,6 +60,10 @@ SECURITY.md             public: how to report, what is protected, each feature w
 docs/*
 !docs/adr/
 !docs/architecture/
+.claude/*
+!.claude/README-*.md
+!.claude/hooks/
+!.claude/settings.json
 ```
 
 ## risk-map.txt, first version
