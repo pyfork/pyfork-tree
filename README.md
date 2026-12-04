@@ -40,7 +40,8 @@ docs/
     stories/
     stories-accepted/
   plans/
-  product/
+  product/              brief.md, brief-vN.md
+  design/               design.md, design-vN.md
   runbooks/
   security/
   spikes/
