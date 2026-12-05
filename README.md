@@ -8,7 +8,7 @@ This repo holds conventions: where files go and how changes are named. How work 
 
 - `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
 - Every other README is named `README-{description-in-lowercase}.md`.
-- A folder in `docs/` is created together with its `README-<folder>.md`: one line saying what goes there. Private folders are not in git, so a fresh clone does not have them until they are created there.
+- Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Private folders are not in git, so a fresh clone does not have them until they are created there.
 - `docs/` is writing for people. Nothing a script or CI reads lives there.
 - `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name.
 - Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
@@ -33,7 +33,8 @@ This repo holds conventions: where files go and how changes are named. How work 
 config/                 settings that change per machine or environment
 docs/
   adr/                  public
-  architecture/         public
+  architecture/         public: numbered chapters, unnumbered appendices, topic subfolders
+    failure-modes/      the unhappy-state audit, one file per boundary
   mocks/
   owner/
     handoffs/
@@ -79,14 +80,16 @@ SHARED  .github/**
 | Folder | `README-<folder>.md` says | Next file |
 |---|---|---|
 | `adr` | One decision per file, numbered. | `0001-stack-and-shape.md` |
-| `architecture` | Numbered chapters on how it is built. | `01-context-and-goals.md` |
+| `architecture` | Numbered chapters on how it is built, plus unnumbered appendices (for example `traceability.md`) and topic subfolders, each with its own README. | `01-context-and-goals.md` |
+| `architecture/failure-modes` | The unhappy-state audit: per boundary, its states, each failure scored (severity, likelihood, detection), and how it is detected, contained, recovered and told. Each row names its test. Accepted security risks go to `security`, never here. | `<boundary>.md`, for example `database.md` |
 | `mocks` | Clickable mock-ups. | `index.html` |
 | `owner` | Files the owner writes or signs off. | none |
 | `owner/handoffs` | Session handoffs, newest linked on the "Latest:" line. | `README-HANDOFF-<TOPIC>-001-<slug>.md` |
 | `owner/stories` | Stories awaiting the owner's OK. | `<n>-<slug>.md` |
 | `owner/stories-accepted` | Stories the owner accepted. | moved in from `stories` |
 | `plans` | Build plans. | `README-build-plan.md` |
-| `product` | The product brief, the source of truth. | `product-brief.md` |
+| `product` | The product brief, the source of truth. | `brief.md` |
+| `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). | `design.md` |
 | `runbooks` | How to deploy and operate. | `README-runbook-deploy.md` |
 | `security` | Threat notes and the security ledger. | `README-security-ledger.md` |
 | `spikes` | One subfolder per experiment. | `<spike-slug>/` |
