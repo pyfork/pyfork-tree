@@ -8,7 +8,7 @@ This repo holds conventions: where files go and how changes are named. How work 
 
 - `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
 - Every other README is named `README-{description-in-lowercase}.md`.
-- A folder in `docs/` is created together with its `README-<folder>.md`: one line saying what goes there. Private folders are not in git, so a fresh clone does not have them until they are created there.
+- Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Private folders are not in git, so a fresh clone does not have them until they are created there.
 - `docs/` is writing for people. Nothing a script or CI reads lives there.
 - `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name.
 - Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
