@@ -10,7 +10,8 @@ This repo holds conventions: where files go and how changes are named. How work 
 - Every other README is named `README-{description-in-lowercase}.md`.
 - Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Inside `spikes/`, each spike folder has its one README and the folders within a spike need none. Private folders are not in git, so a fresh clone does not have them until they are created there.
 - `docs/` holds only what people read. Anything that runs, and anything a script or CI reads, lives outside it; scripts go in `scripts/`. A spike is the exception: it is a quick test of an idea and is self-contained, so its code and data stay in its own folder under `docs/spikes/`. Once the idea is accepted into the product, the work continues on a branch and its scripts go in `scripts/`.
-- In a public repo, `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name. In a private repo, `docs/` is tracked, except `owner/`, `uploads/`, `spikes/`, `mocks/` and `archive/`, which stay on the owner's machine.
+- In a public repo, `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name. In a private repo, `docs/` is tracked, except `owner/`, `uploads/`, `spikes/`, `mocks/` and `archive/`, which stay on the owner's machine. A folder that a kit or tool copies into `docs/` is ignored by name as well.
+- A tracked file never holds a real host, address or client name. It carries a label such as `<app name>`; the real value stays on the server or in an ignored file.
 - Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
 - `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
 - `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo tracks it. A public repo never does.
@@ -30,7 +31,9 @@ This repo holds conventions: where files go and how changes are named. How work 
   guard-data/
     risk-map.txt        risky paths; the owner merges PRs that touch them
   pull_request_template.md   the PR body: Why, Verified, Risk, signature
+.githooks/              hooks git runs in a clone, for example the pre-commit secret scan; turned on once per clone
 config/                 settings that change per machine or environment
+deploy/                 files installed on the server: service units, proxy config, backup jobs
 docs/
   adr/                  public
   archive/              superseded files, kept for history
@@ -130,6 +133,7 @@ Each adds these rows to the tree above.
 
 ```
 go.mod           the build file; module root, no src/ folder
+Makefile         the commands: test, release, hooks
 cmd/<app>/       main packages, one folder per binary
 internal/        the real code that ships; other modules cannot import it
 migrations/      SQL migrations, plus one small Go file that embeds them
