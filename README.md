@@ -8,12 +8,12 @@ This repo holds conventions: where files go and how changes are named. How work 
 
 - `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
 - Every other README is named `README-{description-in-lowercase}.md`.
-- Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Private folders are not in git, so a fresh clone does not have them until they are created there.
-- `docs/` holds only what people read. Anything that runs, and anything a script or CI reads, lives outside it; scripts go in `scripts/`.
-- `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name.
+- Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Inside `spikes/`, each spike folder has its one README and the folders within a spike need none. Private folders are not in git, so a fresh clone does not have them until they are created there.
+- `docs/` holds only what people read. Anything that runs, and anything a script or CI reads, lives outside it; scripts go in `scripts/`. A spike is the exception: it is a quick test of an idea and is self-contained, so its code and data stay in its own folder under `docs/spikes/`. Once the idea is accepted into the product, the work continues on a branch and its scripts go in `scripts/`.
+- In a public repo, `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name. In a private repo, `docs/` is tracked, except `owner/`, `uploads/`, `spikes/`, `mocks/` and `archive/`, which stay on the owner's machine.
 - Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
 - `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
-- `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo may re-include it. A public repo never does.
+- `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo tracks it. A public repo never does.
 - `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
 - Handoffs go in `docs/owner/handoffs/` only. `README-handoffs.md` there carries one "Latest:" line.
 - `.claude/` is the home of a project's agent rules and the hooks that check them. Git ignores it except what every clone needs: each rule file (`README-<rule>.md`), `hooks/` (each hook beside its test) and `settings.json` (which runs the hooks). Personal settings and worktrees stay out of git. `CLAUDE.md` keeps one line per rule file, naming and importing it.
@@ -33,6 +33,7 @@ This repo holds conventions: where files go and how changes are named. How work 
 config/                 settings that change per machine or environment
 docs/
   adr/                  public
+  archive/              superseded files, kept for history
   architecture/         public: numbered chapters, unnumbered appendices, topic subfolders
     failure-modes/      the unhappy-state audit, one file per boundary
   mocks/
@@ -58,10 +59,27 @@ SECURITY.md             public: how to report, what is protected, each feature w
 
 ## .gitignore
 
+Public repo:
+
 ```
 docs/*
 !docs/adr/
 !docs/architecture/
+```
+
+Private repo:
+
+```
+docs/owner/
+docs/uploads/
+docs/spikes/
+docs/mocks/
+docs/archive/
+```
+
+Both:
+
+```
 .claude/*
 !.claude/README-*.md
 !.claude/hooks/
@@ -80,6 +98,7 @@ SHARED  .github/**
 | Folder | `README-<folder>.md` says | Next file |
 |---|---|---|
 | `adr` | One decision per file, numbered. | `0001-stack-and-shape.md` |
+| `archive` | Superseded files, kept for history. | none |
 | `architecture` | Numbered chapters on how it is built, plus unnumbered appendices (for example `traceability.md`) and topic subfolders, each with its own README. | `01-context-and-goals.md` |
 | `architecture/failure-modes` | The unhappy-state audit: per boundary, its states, each failure scored (severity, likelihood, detection), and how it is detected, contained, recovered and told. Each row names its test. Accepted security risks go to `security`, never here. | `<boundary>.md`, for example `database.md` |
 | `mocks` | Clickable mock-ups. | `index.html` |
@@ -92,7 +111,7 @@ SHARED  .github/**
 | `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). | `design.md` |
 | `runbooks` | How to deploy and operate. | `README-runbook-deploy.md` |
 | `security` | Threat notes and the security ledger. | `README-security-ledger.md` |
-| `spikes` | One subfolder per experiment. | `<spike-slug>/` |
+| `spikes` | One subfolder per experiment, self-contained. | `<spike-slug>/` |
 | `uploads` | Files the owner drops in. | none |
 
 ## Pull requests
