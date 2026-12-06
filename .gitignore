@@ -1,0 +1,9 @@
+# docs/ is private in a public repo (README, ".gitignore" section)
+docs/*
+!docs/adr/
+!docs/architecture/
+
+.claude/*
+!.claude/README-*.md
+!.claude/hooks/
+!.claude/settings.json
