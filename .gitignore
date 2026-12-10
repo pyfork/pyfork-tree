@@ -7,3 +7,6 @@ docs/*
 !.claude/README-*.md
 !.claude/hooks/
 !.claude/settings.json
+
+# Agent rules stay private
+CLAUDE*.md

@@ -2,7 +2,7 @@
 
 The pyfork tree is a reference. A project may differ from it, except in the paths that guards read.
 
-This repo holds conventions: where files go and how changes are named. How work is reviewed and gated lives elsewhere.
+This repo holds conventions: where files go and how changes are named. How work is reviewed and gated lives in [doorman-loop](https://github.com/pyfork/doorman-loop). Set its guards up before the first agent PR: the layout alone stops nothing.
 
 ## Rules
 
@@ -18,6 +18,7 @@ This repo holds conventions: where files go and how changes are named. How work 
 - `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
 - Handoffs go in `docs/owner/handoffs/` only. `README-handoffs.md` there carries one "Latest:" line.
 - `.claude/` is the home of a project's agent rules and the hooks that check them. Git ignores it except what every clone needs: each rule file (`README-<rule>.md`), `hooks/` (each hook beside its test) and `settings.json` (which runs the hooks). Personal settings and worktrees stay out of git. `CLAUDE.md` keeps one line per rule file, naming and importing it.
+- `CLAUDE.md` itself is never in git: agent rules stay private, in a public repo above all. The hooks still run in every clone, because `settings.json` is tracked.
 - A hook that guards the device and not one project (for example the agent's commit identity) lives in `~/.claude/`, installed once per device. It is never in a repository.
 
 ## Tree
@@ -30,6 +31,7 @@ This repo holds conventions: where files go and how changes are named. How work 
 .github/
   guard-data/
     risk-map.txt        risky paths; the owner merges PRs that touch them
+  CODEOWNERS            one owner line per risk-map line, in the same order; this is what makes a risky PR wait for the owner
   pull_request_template.md   the PR body: Why, Verified, Risk, signature
 .githooks/              hooks git runs in a clone, for example the pre-commit secret scan; turned on once per clone
 config/                 settings that change per machine or environment
@@ -55,7 +57,7 @@ scripts/                small helper commands (setup, seed data, deploy)
 .env.example            the settings the app needs, with no real values
 .gitignore              files git must never save (secrets, build output)
 CHANGELOG.md
-CLAUDE.md
+CLAUDE.md               agent rules; not in git
 README.md               what this is, how to run it
 SECURITY.md             public: how to report, what is protected, each feature with what it stops and its test
 ```
@@ -87,6 +89,7 @@ Both:
 !.claude/README-*.md
 !.claude/hooks/
 !.claude/settings.json
+CLAUDE*.md
 ```
 
 ## risk-map.txt, first version
@@ -94,7 +97,10 @@ Both:
 ```
 # <DATA|ACCESS|SHARED> <path glob>, one per line.
 SHARED  .github/**
+SHARED  .claude/**
 ```
+
+`.claude/` is on the list because it holds the agent rules and the hooks that check them.
 
 ## The one-liner in each README, and how the next file is named
 
@@ -123,7 +129,7 @@ SHARED  .github/**
 - Title: `type: summary (#issue)`, for example `fix: Stop keeps the partial reply (#40)`.
 - Types are the Conventional Commits ones: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
 - The body follows `.github/pull_request_template.md`: Why, Verified, Risk, then the signature line.
-- About 700 lines or fewer. Never push to `main`. Where the plan allows it, protect `main` in the repo settings so the rule is enforced.
+- About 700 lines or fewer. Never push to `main`. Where the plan allows it, protect `main` with a ruleset so the rule is enforced: no deletion or force push; squash only; a pull request with 0 approvals and review from code owners required; the guards' checks required. Without the code-owner review and the required checks, the ruleset lets any PR merge unread.
 
 ## Stack layouts
 
