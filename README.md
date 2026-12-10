@@ -13,6 +13,9 @@ This repo holds conventions: where files go and how changes are named. How work 
 - In a public repo, `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name. In a private repo, `docs/` is tracked, except `owner/`, `uploads/`, `spikes/`, `mocks/` and `archive/`, which stay on the owner's machine. A folder that a kit or tool copies into `docs/` is ignored by name as well.
 - A tracked file never holds a real host, address or client name. It carries a label such as `<app name>`; the real value stays on the server or in an ignored file.
 - Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
+- `specs/`, `plans/` and `acceptance/` live at the repo root and are public, because guards and CI read them. `docs/` keeps the private side: the human plan, the product brief, the owner's stories.
+- A pointer from a public file to a story uses its id, never its path or title. An id is never reused. The acceptance point number joins a locked check to a story; nothing in `acceptance/` points at a story file.
+- A superseded story moves to `archive/` inside its own folder (`docs/owner/stories/archive/`) and gains a line `Archived: <date>; replaced by <id>` or `; dropped`. This is not `docs/archive/`, which holds other superseded files.
 - `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
 - `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo tracks it. A public repo never does.
 - `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
@@ -31,9 +34,11 @@ This repo holds conventions: where files go and how changes are named. How work 
 .github/
   guard-data/
     risk-map.txt        risky paths; the owner merges PRs that touch them
+    locks/              one fingerprint file per plan, for the locked checks
   CODEOWNERS            one owner line per risk-map line, in the same order; this is what makes a risky PR wait for the owner
   pull_request_template.md   the PR body: Why, Verified, Risk, signature
 .githooks/              hooks git runs in a clone, for example the pre-commit secret scan; turned on once per clone
+acceptance/             public: locked check scripts, `*.sh`, each saying which acceptance point it proves
 config/                 settings that change per machine or environment
 deploy/                 files installed on the server: service units, proxy config, backup jobs
 docs/
@@ -44,16 +49,18 @@ docs/
   mocks/
   owner/
     handoffs/
-    stories/
-    stories-accepted/
-  plans/
-  product/              brief.md, brief-vN.md
+    stories/            stories not yet built; `archive/` holds superseded ones
+    stories-accepted/   stories built and passing their checks
+  plans/                private: `<feature>.md`, the human plan (why, stories, order)
+  product/              private: brief.md, brief-vN.md
   design/               design.md, design-vN.md
   runbooks/
   security/
   spikes/
   uploads/
+plans/                  public: `<feature>-plan.md`, the machine plan (`## Slice N`, story ids, `LOCKED:` lines)
 scripts/                small helper commands (setup, seed data, deploy)
+specs/                  public: `features/<feature>/brief.md`, `features/<feature>/S-NNN.md` (one brief per slice), `glossary.md`
 .env.example            the settings the app needs, with no real values
 .gitignore              files git must never save (secrets, build output)
 CHANGELOG.md
@@ -113,9 +120,9 @@ SHARED  .claude/**
 | `mocks` | Clickable mock-ups. | `index.html` |
 | `owner` | Files the owner writes or signs off. | none |
 | `owner/handoffs` | Session handoffs, newest linked on the "Latest:" line. | `README-HANDOFF-<TOPIC>-001-<slug>.md` |
-| `owner/stories` | Stories awaiting the owner's OK. | `<n>-<slug>.md` |
-| `owner/stories-accepted` | Stories the owner accepted. | moved in from `stories` |
-| `plans` | Build plans. | `README-build-plan.md` |
+| `owner/stories` | Stories not yet built, each with a top `State:` line. A superseded one moves to `archive/` here. | `<n>-<slug>.md` |
+| `owner/stories-accepted` | Stories built and passing their checks. | moved in from `stories` |
+| `plans` | The human plan per feature: why, stories, order. Counterpart of `plans/<feature>-plan.md` at the root: same name, same `## Slice N` numbers. | `<feature>.md` |
 | `product` | The product brief, the source of truth. | `brief.md` |
 | `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). | `design.md` |
 | `runbooks` | How to deploy and operate. | `README-runbook-deploy.md` |
