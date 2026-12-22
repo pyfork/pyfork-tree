@@ -14,6 +14,9 @@ This repo holds conventions: where files go and how changes are named. How work 
 - A tracked file never holds a real host, address or client name. It carries a label such as `<app name>`; the real value stays on the server or in an ignored file.
 - Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
 - `specs/`, `plans/` and `acceptance/` live at the repo root and are public, because guards and CI read them. `docs/` keeps the private side: the human plan, the product brief, the owner's stories.
+- `docs/uploads/` is raw material: nothing in it is decided. An agent proposes where each part belongs (product brief, story, decision, ADR, design), the owner says yes, and the agent writes it there. The upload stays as received; `README-uploads.md` lists each file and where its parts went, so a file with no row is still to do.
+- One question, one file: `docs/product/brief.md` says what the product is now, `specs/decisions/` says what changed and why, `docs/adr/` says how it is built. A product decision updates the brief and the log together.
+- The flow: `docs/uploads/` → `docs/product/brief.md` → `docs/owner/stories/` → `specs/features/` → `plans/` and `acceptance/` → code → `docs/owner/stories-accepted/`. An accepted story is a record; a later change is a new story.
 - A pointer from a public file to a story uses its id, never its path or title. An id is never reused. The acceptance point number joins a locked check to a story; nothing in `acceptance/` points at a story file.
 - A superseded story moves to `archive/` inside its own folder (`docs/owner/stories/archive/`) and gains a line `Archived: <date>; replaced by <id>` or `; dropped`. This is not `docs/archive/`, which holds other superseded files.
 - `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
@@ -60,7 +63,7 @@ docs/
   uploads/
 plans/                  public: `<feature>-plan.md`, the machine plan (`## Slice N`, story ids, `LOCKED:` lines)
 scripts/                small helper commands (setup, seed data, deploy)
-specs/                  public: `features/<feature>/brief.md`, `features/<feature>/S-NNN.md` (one brief per slice), `glossary.md`
+specs/                  public: `features/<feature>/brief.md`, `features/<feature>/S-NNN.md` (one brief per slice), `decisions/<area>.md` (product decisions, history), `glossary.md`
 .env.example            the settings the app needs, with no real values
 .gitignore              files git must never save (secrets, build output)
 CHANGELOG.md
@@ -123,12 +126,12 @@ SHARED  .claude/**
 | `owner/stories` | Stories not yet built, each with a top `State:` line. A superseded one moves to `archive/` here. | `<n>-<slug>.md` |
 | `owner/stories-accepted` | Stories built and passing their checks. | moved in from `stories` |
 | `plans` | The human plan per feature: why, stories, order. Counterpart of `plans/<feature>-plan.md` at the root: same name, same `## Slice N` numbers. | `<feature>.md` |
-| `product` | The product brief, the source of truth. | `brief.md` |
+| `product` | The product brief, the source of truth for what the product is now. | `brief.md` |
 | `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). | `design.md` |
 | `runbooks` | How to deploy and operate. | `README-runbook-deploy.md` |
 | `security` | Threat notes and the security ledger. | `README-security-ledger.md` |
 | `spikes` | One subfolder per experiment, self-contained. | `<spike-slug>/` |
-| `uploads` | Files the owner drops in. | none |
+| `uploads` | Files the owner drops in, and a table of where each one's parts went. | none |
 
 ## Pull requests
 
