@@ -15,7 +15,7 @@ This repo holds conventions: where files go and how changes are named. How work 
 - Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
 - `specs/`, `plans/` and `acceptance/` live at the repo root and are public, because guards and CI read them. `docs/` keeps the private side: the human plan, the product brief, the owner's stories.
 - `docs/uploads/` is raw material: nothing in it is decided. An agent proposes where each part belongs (product brief, story, decision, ADR, design), the owner says yes, and the agent writes it there. The upload stays as received; `README-uploads.md` lists each file and where its parts went, so a file with no row is still to do. A file kept only for reference or discussion goes nowhere and is marked `reference only`.
-- One question, one file: `docs/product/brief.md` says what the product is now, `specs/decisions/` says what changed and why, `docs/adr/` says how it is built. A product decision updates the brief and the log together.
+- One question, one file: `docs/product/brief.md` says what the product is now, `specs/decisions/` says what changed and why (history only), `docs/adr/` says how it is built. If they disagree, the brief wins on the product and the accepted ADR wins on the technology. A product decision updates the brief and the log together.
 - The flow: `docs/uploads/` → `docs/product/brief.md` → `docs/owner/stories/` → `specs/features/` → `plans/` and `acceptance/` → code → `docs/owner/stories-accepted/`. An accepted story is a record; a later change is a new story.
 - A pointer from a public file to a story uses its id, never its path or title. An id is never reused. The acceptance point number joins a locked check to a story; nothing in `acceptance/` points at a story file.
 - A superseded story moves to `archive/` inside its own folder (`docs/owner/stories/archive/`) and gains a line `Archived: <date>; replaced by <id>` or `; dropped`. This is not `docs/archive/`, which holds other superseded files.
@@ -116,7 +116,7 @@ SHARED  .claude/**
 
 | Folder | `README-<folder>.md` says | Next file |
 |---|---|---|
-| `adr` | One decision per file, numbered. | `0001-stack-and-shape.md` |
+| `adr` | One technical decision per file, numbered. | `0001-stack-and-shape.md` |
 | `archive` | Superseded files, kept for history. | none |
 | `architecture` | Numbered chapters on how it is built, plus unnumbered appendices (for example `traceability.md`) and topic subfolders, each with its own README. | `01-context-and-goals.md` |
 | `architecture/failure-modes` | The unhappy-state audit: per boundary, its states, each failure scored (severity, likelihood, detection), and how it is detected, contained, recovered and told. Each row names its test. Accepted security risks go to `security`, never here. | `<boundary>.md`, for example `database.md` |
