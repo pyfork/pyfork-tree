@@ -52,8 +52,8 @@ docs/
   mocks/
   owner/
     handoffs/
-    stories/            stories not yet built; `archive/` holds superseded ones
-    stories-accepted/   stories built and passing their checks
+    stories/            stories not yet accepted; `archive/` holds superseded ones
+    stories-accepted/   stories built, live, and accepted by the owner
   plans/                private: `<feature>.md`, the human plan (why, stories, order)
   product/              private: brief.md, brief-vN.md
   design/               design.md, design-vN.md
@@ -123,8 +123,8 @@ SHARED  .claude/**
 | `mocks` | Clickable mock-ups. | `index.html` |
 | `owner` | Files the owner writes or signs off. | none |
 | `owner/handoffs` | Session handoffs, newest linked on the "Latest:" line. | `README-HANDOFF-<TOPIC>-001-<slug>.md` |
-| `owner/stories` | Stories not yet built, each with a top `State:` line. A superseded one moves to `archive/` here. | `<n>-<slug>.md` |
-| `owner/stories-accepted` | Stories built and passing their checks. | moved in from `stories` |
+| `owner/stories` | Stories not yet accepted, each with a top `State:` line. A superseded one moves to `archive/` here. | `<n>-<slug>.md` |
+| `owner/stories-accepted` | Stories built, live, and accepted by the owner after trying them. | moved in from `stories` |
 | `plans` | The human plan per feature: why, stories, order. Counterpart of `plans/<feature>-plan.md` at the root: same name, same `## Slice N` numbers. | `<feature>.md` |
 | `product` | The product brief, the source of truth for what the product is now. | `brief.md` |
 | `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). | `design.md` |
