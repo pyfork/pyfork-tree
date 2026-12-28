@@ -8,7 +8,7 @@ This repo holds conventions: where files go and how changes are named. How work 
 
 - `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
 - Every other README is named `README-{description-in-lowercase}.md`.
-- Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Inside `spikes/`, each spike folder has its one README and the folders within a spike need none. Private folders are not in git, so a fresh clone does not have them until they are created there.
+- Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Inside `spikes/`, each spike folder has its one README and the folders within a spike need none. A ledger folder is the exception: its one README is the ledger itself, `README-<folder>-ledger.md`. Private folders are not in git, so a fresh clone does not have them until they are created there.
 - `docs/` holds only what people read. Anything that runs, and anything a script or CI reads, lives outside it; scripts go in `scripts/`. A spike is the exception: it is a quick test of an idea and is self-contained, so its code and data stay in its own folder under `docs/spikes/`. Once the idea is accepted into the product, the work continues on a branch and its scripts go in `scripts/`.
 - In a public repo, `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name. In a private repo, `docs/` is tracked, except `owner/`, `uploads/`, `spikes/`, `mocks/` and `archive/`, which stay on the owner's machine. A folder that a kit or tool copies into `docs/` is ignored by name as well.
 - A tracked file never holds a real host, address or client name. It carries a label such as `<app name>`; the real value stays on the server or in an ignored file.
@@ -21,6 +21,8 @@ This repo holds conventions: where files go and how changes are named. How work 
 - A superseded story moves to `archive/` inside its own folder (`docs/owner/stories/archive/`) and gains a line `Archived: <date>; replaced by <id>` or `; dropped`. This is not `docs/archive/`, which holds other superseded files.
 - `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
 - `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo tracks it. A public repo never does.
+- The ledger folders are `security`, `legal`, `marketing`, `seo`, `ads` and `sales`. A ledger file holds either the ledger itself or a pointer to it in a private notes repo, never both. A public repo never tracks either.
+- Each item lives in one ledger only.
 - `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
 - Handoffs go in `docs/owner/handoffs/` only. `README-handoffs.md` there carries one "Latest:" line.
 - `.claude/` is the home of a project's agent rules and the hooks that check them. Git ignores it except what every clone needs: each rule file (`README-<rule>.md`), `hooks/` (each hook beside its test) and `settings.json` (which runs the hooks). Personal settings and worktrees stay out of git. `CLAUDE.md` keeps one line per rule file, naming and importing it.
@@ -46,9 +48,12 @@ config/                 settings that change per machine or environment
 deploy/                 files installed on the server: service units, proxy config, backup jobs
 docs/
   adr/                  public
+  ads/                  ledger
   archive/              superseded files, kept for history
   architecture/         public: numbered chapters, unnumbered appendices, topic subfolders
     failure-modes/      the unhappy-state audit, one file per boundary
+  legal/                ledger
+  marketing/            ledger
   mocks/
   owner/
     handoffs/
@@ -58,7 +63,9 @@ docs/
   product/              private: brief.md, brief-vN.md
   design/               design.md, design-vN.md
   runbooks/
-  security/
+  sales/                ledger
+  security/             ledger
+  seo/                  ledger
   spikes/
   uploads/
 plans/                  public: `<feature>-plan.md`, the machine plan (`## Slice N`, story ids, `LOCKED:` lines)
@@ -114,6 +121,8 @@ SHARED  .claude/**
 
 ## The one-liner in each README, and how the next file is named
 
+For a ledger folder, the one-liner is the first line of its ledger.
+
 | Folder | `README-<folder>.md` says | Next file |
 |---|---|---|
 | `adr` | One technical decision per file, numbered. | `0001-stack-and-shape.md` |
@@ -129,7 +138,12 @@ SHARED  .claude/**
 | `product` | The product brief, the source of truth for what the product is now. | `brief.md` |
 | `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). | `design.md` |
 | `runbooks` | How to deploy and operate. | `README-runbook-deploy.md` |
-| `security` | Threat notes and the security ledger. | `README-security-ledger.md` |
+| `security` | Threats, accepted risks and open security items. | rows in `README-security-ledger.md`; threat notes as separate files |
+| `legal` | Law questions, legal decisions and what is put off. | rows in `README-legal-ledger.md` |
+| `marketing` | Message, headlines, audience and campaigns. | rows in `README-marketing-ledger.md` |
+| `seo` | Search pages and keywords. | rows in `README-seo-ledger.md` |
+| `ads` | Paid advertising, bought or sold. | rows in `README-ads-ledger.md` |
+| `sales` | Prices, plans, offers and buyers' objections. | rows in `README-sales-ledger.md` |
 | `spikes` | One subfolder per experiment, self-contained. | `<spike-slug>/` |
 | `uploads` | Files the owner drops in, and a table of where each one's parts went. | none |
 
