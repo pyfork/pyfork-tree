@@ -1,16 +1,45 @@
 # Pyfork Tree
 
-The pyfork tree is a reference. A project may differ from it, except in the paths that guards read.
+**A predictable project structure for humans and AI agents.**
 
-This repo holds conventions: where files go and how changes are named. How work is reviewed and gated lives in [doorman-loop](https://github.com/pyfork/doorman-loop). Set its guards up before the first agent PR: the layout alone stops nothing.
+Your AI agent shouldn't need to remember your whole conversation history to understand your project. The repository should hold the knowledge it needs to continue the work.
 
-Jump to: [The mental model](#the-mental-model) · [Where does it go?](#where-does-it-go) · [Rules](#rules) · [Tree](#tree) · [Stack layouts](#stack-layouts)
+Pyfork Tree is a reference structure that makes a software project easy to understand, navigate and work on, whether you are a developer, a team or an AI agent. It sets clear conventions for where information belongs, how it relates to other information, and how it moves from a first idea to a built and accepted feature.
+
+The goal isn't more documentation. It is to make the documentation and structure you already need predictable.
+
+Jump to: [Why](#why-pyfork-tree) · [Principles](#core-principles) · [The mental model](#the-mental-model) · [Where does it go?](#where-does-it-go) · [Rules](#rules) · [Tree](#tree) · [Stack layouts](#stack-layouts)
+
+## Why Pyfork Tree?
+
+An AI agent is only as good as its understanding of the project. When a repository has unclear responsibilities, mixed naming, duplicated documents and no single source of truth, the agent spends its effort finding out how things work. That leads to:
+
+- the same files explored again and again
+- documents that duplicate or contradict each other
+- wrong guesses about what the product must do
+- new decisions that contradict old ones
+- poor handoffs between sessions and agents
+- dependence on chat history
+
+A predictable repository removes this friction. The project itself carries the context, so nobody has to remember it. **The repository becomes the project's lasting memory.**
+
+You want the agent to spend its effort on your problem, not on finding where your problem lives.
+
+## Core principles
+
+1. **One responsibility, one place.** Every file and folder has one purpose. Information lives where you would expect to find it, and nowhere else.
+2. **One source of truth.** Every important fact has one home. Other files point to it; they never keep a second copy.
+3. **Explicit over implicit.** Folder purposes, names, workflows and rules are written down. Nobody, person or agent, has to guess.
+4. **Knowledge apart from code.** Product needs, technical decisions, plans and code serve different purposes, so each is kept, reviewed and changed on its own.
+5. **Information has a lifecycle.** Raw input becomes a brief, the brief becomes stories, stories become specs, specs guide the code, and checks prove the code does what was asked.
+6. **Built for continuity.** A new developer or agent can join and see where the project stands without rebuilding old conversations.
+7. **Enforced where possible.** Important rules don't depend on memory. Scripts, hooks, guards and checks enforce them.
+
+## How to use this repo
+
+The tree below is a reference. A project may differ from it, except in the paths that guards read. This repo holds the conventions: where files go and how changes are named. How work is reviewed and gated lives in [doorman-loop](https://github.com/pyfork/doorman-loop). Set its guards up before the first agent PR: the layout alone stops nothing.
 
 ## The mental model
-
-The repo is the project's memory. A person or an agent should be able to continue the work from the files alone, without the chat history. To make that work, every piece of information has one place, one purpose and one source of truth.
-
-You want the agent to spend its effort on the problem, not on finding where the problem lives.
 
 ### Three kinds of knowledge, three homes
 
