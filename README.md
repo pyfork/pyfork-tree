@@ -118,28 +118,74 @@ File names: lowercase words joined by hyphens. The exceptions are fixed: the roo
 
 ## Rules
 
-- `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
-- Every other README is named `README-{description-in-lowercase}.md`.
-- Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Inside `spikes/`, each spike folder has its one README and the folders within a spike need none. A ledger folder is the exception: its one README is the ledger itself, `README-<folder>-ledger.md`. Private folders are not in git, so a fresh clone does not have them until they are created there.
-- `docs/` holds only what people read. Anything that runs, and anything a script or CI reads, lives outside it; scripts go in `scripts/`. A spike is the exception: it is a quick test of an idea and is self-contained, so its code and data stay in its own folder under `docs/spikes/`. Once the idea is accepted into the product, the work continues on a branch and its scripts go in `scripts/`.
-- In a public repo, `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name. In a private repo, `docs/` is tracked, except `owner/`, `uploads/`, `spikes/`, `mocks/` and `archive/`, which stay on the owner's machine. A folder that a kit or tool copies into `docs/` is ignored by name as well.
-- A tracked file never holds a real host, address or client name. It carries a label such as `<app name>`; the real value stays on the server or in an ignored file.
-- Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
-- `specs/`, `plans/` and `acceptance/` live at the repo root and are public, because guards and CI read them. `docs/` keeps the private side: the human plan, the product brief, the owner's stories.
-- `docs/uploads/` is raw material: nothing in it is decided. An agent proposes where each part belongs (product brief, story, decision, ADR, design), the owner says yes, and the agent writes it there. The upload stays as received; `README-uploads.md` lists each file and where its parts went, so a file with no row is still to do. A file kept only for reference or discussion goes nowhere and is marked `reference only`.
-- One question, one file: `docs/product/brief.md` says what the product is now, `specs/decisions/` says what changed and why (history only), `docs/adr/` says how it is built. If they disagree, the brief wins on the product and the accepted ADR wins on the technology. A product decision updates the brief and the log together.
-- The flow: `docs/uploads/` → `docs/product/brief.md` → `docs/owner/stories/` → `specs/features/` → `plans/` and `acceptance/` → code → `docs/owner/stories-accepted/`. An accepted story is a record; a later change is a new story.
-- A pointer from a public file to a story uses its id, never its path or title. An id is never reused. The acceptance point number joins a locked check to a story; nothing in `acceptance/` points at a story file.
-- A superseded story moves to `archive/` inside its own folder (`docs/owner/stories/archive/`) and gains a line `Archived: <date>; replaced by <id>` or `; dropped`. This is not `docs/archive/`, which holds other superseded files.
-- `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
-- `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo tracks it. A public repo never does.
-- The ledger folders are `security`, `legal`, `marketing`, `seo`, `ads` and `sales`. A ledger file holds either the ledger itself or a pointer to it in a private notes repo, never both. A public repo never tracks either.
-- Each item lives in one ledger only.
-- `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
-- Handoffs go in `docs/owner/handoffs/` only. `README-handoffs.md` there carries one "Latest:" line.
-- `.claude/` is the home of a project's agent rules and the hooks that check them. Git ignores it except what every clone needs: each rule file (`README-<rule>.md`), `hooks/` (each hook beside its test) and `settings.json` (which runs the hooks). Personal settings and worktrees stay out of git. `CLAUDE.md` keeps one line per rule file, naming and importing it.
-- `CLAUDE.md` itself is never in git: agent rules stay private, in a public repo above all. The hooks still run in every clone, because `settings.json` is tracked.
-- A hook that guards the device and not one project (for example the agent's commit identity) lives in `~/.claude/`, installed once per device. It is never in a repository.
+Rules are numbered within six groups. A new rule goes at the end of its group; renumbering happens only in a PR of its own.
+
+### 1. Repository documentation
+
+**Rule 01 — Root README.** `README.md` at the root says what this is and how to run it. It is the first file anyone reads.
+
+**Rule 02 — README names.** Every other README is named `README-{description-in-lowercase}.md`.
+
+**Rule 03 — A README in every docs folder.** Every folder in `docs/`, nested ones included, is created together with its `README-<folder>.md`: one line saying what goes there. Exceptions:
+- Inside `spikes/`, each spike folder has its one README; the folders within a spike need none.
+- A ledger folder's one README is the ledger itself, `README-<folder>-ledger.md`.
+- Private folders are not in git, so a fresh clone does not have them until they are created there.
+
+**Rule 04 — Docs are for reading.** `docs/` holds only what people read. Anything that runs, and anything a script or CI reads, lives outside it; scripts go in `scripts/`. A spike is the exception: it is a quick, self-contained test of an idea, so its code and data stay in its own folder under `docs/spikes/`. Once the idea is accepted into the product, the work continues on a branch and its scripts go in `scripts/`.
+
+### 2. Privacy and security
+
+**Rule 05 — What `docs/` git tracks.** In a public repo, `docs/` is private by default: `.gitignore` ignores `docs/*` and re-includes the public folders by name. In a private repo, `docs/` is tracked, except these, which stay on the owner's machine:
+- `owner/`, `uploads/`, `spikes/`, `mocks/`, `archive/`
+
+In both, a folder that a kit or tool copies into `docs/` is ignored by name as well.
+
+**Rule 06 — No real hosts.** A tracked file never holds a real host, address or client name. It carries a label such as `<app name>`; the real value stays on the server or in an ignored file.
+
+**Rule 07 — Guard data.** Files that guards read live in `.github/guard-data/`. There is no `docs-public/`.
+
+**Rule 08 — One home for security notes.** `docs/security/` holds threat notes, residuals and accepted risks, and nowhere else does. A private repo tracks it. A public repo never does.
+
+**Rule 09 — Ledgers.** The ledger folders are `security`, `legal`, `marketing`, `seo`, `ads` and `sales`. A ledger file holds either the ledger itself or a pointer to it in a private notes repo, never both. A public repo never tracks either.
+
+**Rule 10 — One ledger per item.** Each item lives in one ledger only.
+
+**Rule 11 — `SECURITY.md`.** `SECURITY.md` at the root is the public security page. It never lists a residual, an accepted risk or a host.
+
+### 3. Sources of truth
+
+**Rule 12 — Public for guards, private for people.** `specs/`, `plans/` and `acceptance/` live at the repo root and are public, because guards and CI read them. `docs/` keeps the private side: the human plan, the product brief, the owner's stories.
+
+**Rule 13 — Uploads are raw material.** Nothing in `docs/uploads/` is decided. The owner drops a file in; an agent proposes where each part belongs (product brief, story, decision, ADR, design); the owner says yes; the agent writes it there. The upload stays as received. `README-uploads.md` lists each file and where its parts went, so a file with no row is still to do. A file kept only for reference or discussion goes nowhere and is marked `reference only`.
+
+**Rule 14 — One question, one file.** The brief says what the product is now, `specs/decisions/` what changed and why (history only), `docs/adr/` how it is built ([table](#three-kinds-of-knowledge-three-homes)). If they disagree, the brief wins on the product and the accepted ADR wins on the technology. A product decision updates the brief and the log together.
+
+**Rule 15 — Follow the lifecycle.** Information moves as the [diagram](#how-information-moves) shows. An accepted story is a record; a later change is a new story.
+
+### 4. Traceability and history
+
+**Rule 16 — Stories by id.** A pointer from a public file to a story uses its id, never its path or title. An id is never reused. The acceptance point number joins a locked check to a story; nothing in `acceptance/` points at a story file.
+
+**Rule 17 — Archiving stories.** A superseded story moves to `docs/owner/stories/archive/` and gains a line `Archived: <date>; replaced by <id>` or `Archived: <date>; dropped`. This is not `docs/archive/`, which holds other superseded files.
+
+**Rule 18 — Handoffs.** Handoffs go in `docs/owner/handoffs/` only. `README-handoffs.md` there carries one "Latest:" line.
+
+### 5. Shared conventions
+
+**Rule 19 — Same folders, same meaning.** `docs/`, `scripts/` and `config/` mean the same in every stack. A project's `CLAUDE.md` names the stack layout it takes.
+
+### 6. Agent configuration
+
+**Rule 20 — `.claude/` holds agent rules and hooks.** Git ignores it except what every clone needs:
+- each rule file, `README-<rule>.md`
+- `hooks/`, each hook beside its test
+- `settings.json`, which runs the hooks
+
+Personal settings and worktrees stay out of git. `CLAUDE.md` keeps one line per rule file, naming and importing it.
+
+**Rule 21 — `CLAUDE.md` is never in git.** Agent rules stay private, in a public repo above all. The hooks still run in every clone, because `settings.json` is tracked.
+
+**Rule 22 — Device hooks stay on the device.** A hook that guards the device and not one project (for example the agent's commit identity) lives in `~/.claude/`, installed once per device. It is never in a repository.
 
 ## Tree
 
