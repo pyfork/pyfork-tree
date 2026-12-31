@@ -4,6 +4,89 @@ The pyfork tree is a reference. A project may differ from it, except in the path
 
 This repo holds conventions: where files go and how changes are named. How work is reviewed and gated lives in [doorman-loop](https://github.com/pyfork/doorman-loop). Set its guards up before the first agent PR: the layout alone stops nothing.
 
+Jump to: [The mental model](#the-mental-model) · [Where does it go?](#where-does-it-go) · [Rules](#rules) · [Tree](#tree) · [Stack layouts](#stack-layouts)
+
+## The mental model
+
+The repo is the project's memory. A person or an agent should be able to continue the work from the files alone, without the chat history. To make that work, every piece of information has one place, one purpose and one source of truth.
+
+You want the agent to spend its effort on the problem, not on finding where the problem lives.
+
+### Three kinds of knowledge, three homes
+
+| Question | Home | Wins when they disagree |
+|---|---|---|
+| What is the product now? | `docs/product/brief.md` | on the product |
+| How is it built? | `docs/adr/` | on the technology, once accepted |
+| What changed, and why? | `specs/decisions/` | never: it is history only |
+
+### How information moves
+
+```
+docs/uploads/                  raw material; nothing here is decided
+      |  agent proposes, owner says yes
+      v
+docs/product/brief.md          what the product is now
+      |
+      v
+docs/owner/stories/            what the owner wants, one story per file
+      |
+      v
+specs/features/                what to build, slice by slice
+      |
+      +-------------------+
+      v                   v
+plans/                  acceptance/
+how and in what order   locked checks that prove it works
+      |                   |
+      +---------+---------+
+                v
+code                           built on a branch, merged by PR
+                |
+                v
+docs/owner/stories-accepted/   live, checked, and tried by the owner
+```
+
+Each step has its own rule under [Rules](#rules). An accepted story is a record: a later change starts a new story at the top.
+
+### Who reads what
+
+- People read `docs/`. It is private by default: in a public repo `.gitignore` ignores `docs/*` and adds the public folders back by name.
+- Guards and CI read `specs/`, `plans/`, `acceptance/` and `.github/guard-data/`. These are public, because the checks must see them in every clone.
+- `.gitignore` is not a security boundary. A secret must never be committed, and a file already in git history stays there after you ignore it. The pre-commit secret scan in `.githooks/` is the check.
+
+### Fixed and free
+
+- Fixed: every path a guard reads (`specs/`, `plans/`, `acceptance/`, `.github/guard-data/`, `.claude/hooks/`, `.claude/settings.json`) and the README naming rule. Move one and the guards stop working.
+- Free: everything else is a reference. Leave out the folders you don't need yet, and add them together with their README when you do.
+
+### Agent rules in a fresh clone
+
+`CLAUDE.md` is never in git, so a fresh clone has no agent rules file. What every clone does get: the rule files (`.claude/README-<rule>.md`), the hooks that check them (`.claude/hooks/`) and `settings.json`, which runs the hooks. The rules are enforced even before anyone writes a local `CLAUDE.md`. The owner writes `CLAUDE.md` on each machine, with one line per rule file.
+
+## Where does it go?
+
+Search for a file with the same purpose first. Update that file; never start a second copy.
+
+| You have | Put it in |
+|---|---|
+| A document, chat or idea, as received | `docs/uploads/` |
+| What the product is now | `docs/product/brief.md` |
+| Something the owner wants built | `docs/owner/stories/` |
+| A technical decision | `docs/adr/` |
+| A product decision, as history | `specs/decisions/<area>.md` |
+| What one slice must do | `specs/features/<feature>/` |
+| The order of the work, for machines | `plans/<feature>-plan.md` |
+| The why and order, for people | `docs/plans/<feature>.md` |
+| A check that proves a slice works | `acceptance/*.sh` |
+| How to deploy and operate | `docs/runbooks/` |
+| A quick test of an idea | `docs/spikes/<slug>/` |
+| Where the last session stopped | `docs/owner/handoffs/` |
+| A threat, legal question, price or campaign | its ledger folder (see [Rules](#rules)) |
+| A script | `scripts/` |
+
+File names: lowercase words joined by hyphens. The exceptions are fixed: the root `README.md`, every other README as `README-<description>.md`, a ledger as `README-<folder>-ledger.md`, and numbered files where the table in [the one-liner section](#the-one-liner-in-each-readme-and-how-the-next-file-is-named) says so.
+
 ## Rules
 
 - `README.md` at the root: what this is and how to run it. It is the first file anyone reads.
