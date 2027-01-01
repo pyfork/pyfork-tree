@@ -294,7 +294,7 @@ For a ledger folder, the one-liner is the first line of its ledger.
 | `owner/stories-accepted` | Stories on main with their checks passed, live, and accepted by the owner after trying them. | moved in from `stories` |
 | `plans` | The human plan per feature: why, stories, order. Counterpart of `plans/<feature>-plan.md` at the root: same name, same `## Slice N` numbers. | `<feature>.md` |
 | `product` | The product brief, the source of truth for what the product is now. | `brief.md` |
-| `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). | `design.md` |
+| `design` | The design spec: how it looks and behaves, every screen in each of its states (empty, loading, partial, error, ideal). It includes the design system: how tokens and components are used. The token values live in the code's tokens file, which is their one source. | `design.md` |
 | `runbooks` | How to deploy and operate. | `README-runbook-deploy.md` |
 | `security` | Threats, accepted risks and open security items. | rows in `README-security-ledger.md`; threat notes as separate files |
 | `legal` | Law questions, legal decisions and what is put off. | rows in `README-legal-ledger.md` |
